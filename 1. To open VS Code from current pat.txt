@@ -1,0 +1,5 @@
+1. To open VS Code from current path in cmd 
+	code .
+2.left space ctrl+left arrow in cmd
+  right space ctrl+right arrow in cmd
+ 

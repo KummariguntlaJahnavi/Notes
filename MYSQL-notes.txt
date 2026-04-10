@@ -1,0 +1,267 @@
+ Ksj@09#! - MySQL root password
+
+Create database- CREATE DATABASE Database_name; 
+			CREATE DATABASE TEST;
+To use the database - USE Database_name;
+			USE TEST;
+
+1.To know the host of current root user - select host from mysql.user where user = 'root';
+2.To create a new user  - 
+	CREATE USER 'new_user'@'localhost' IDENTIFIED BY 'password';
+	Ex: CREATE USER 'jahnavi'@'localhost' IDENTIFIED BY 'Jahnavi@09'
+	
+		'localhost' meaning the user can only connect from the same machine where MySQL is running.
+
+	    CREATE USER 'new_user'@'%' IDENTIFIED BY 'password';
+                '%' meaning the user needs remote access.
+         
+  Just creating a new user in MYSQL doesnot automatically grant any privileges.
+  By default the new user has no access to database or it have any privileges unless you grant permissions explicitly.
+
+3.To know the current privileges of the new user
+	SHOW GRANTS FOR 'new_user'@'localhost';
+
+  if the user doesnot have any privileges it gives a message like this: GRANT USAGE ON *.* TO `jahnavi`@`localhost`
+
+4.To remove the user,
+	DROP USER 'new_user'@'localhost';
+
+5.To grant the access for only  certain actions on a specific database,
+	GRANT SELECT , INSERT, UPDATE ON database_name.* TO 'user_name'@'localhost'; 
+			database_name.*  --> (*) means all tables within the mentioned database.
+
+6.To grant all the privileges on a specific database,
+	GRANT ALL PRIVILEGES on database_name.* TO 'user_name'@'localhost'; 
+		GRANT ALL PRVILEGES on TEST.* TO 'jahnavi'@'localhost';
+7.To grant privileges globally
+	GRANT ALL PRIVILEGES *.* TO 'user_name'@'localhost';
+
+8.To revoke the access for certain actions on a specific database,
+	REVOKE SELECT,INSERT,UPDATE ON database_name.* FROM 'user_name'@'localhost'; 
+9.To revoke all the privileges of a user on specific database,
+	REVOKE ALL PRIVILEGES ON database_name.* FROM 'user_name'@'localhost'; 
+10.To revoke all global privileges,
+	REVOKE ALL PRIVILEGES *.* FROM 'user_name'@'localhost';
+
+11. FLUSH PRIVILEGES; 
+    This commands ensure to refresh privileges means it reloads the privileges of the user and ensures that any changes made to the user it effects immediately.
+Also, database may store the cached privilege data, running FLUSH PRIVILEGES command clears outdated information.
+
+12. ROLES :
+ Roles are collection of privileges that can be assigned to the users.Instead of giving privileges to each individual user, we can create a role and assign set of privileges under it and can easily assign that role which contains required privileges to the group of users.
+
+Adv:
+Simplifies user management by grouping privileges
+Easy maintenance when adding or removing privileges.
+Enhances security by granting only necessary privileges to the user.
+
+Create role: 	CREATE ROLE 'role_name';
+Grant Privilege to the role:	GRANT SELECT, INSERT,UPDATE ON database_name.* TO 'role_name';
+Assign a role to the user:	GRANT 'role_name' to 'user_name'@'localhost';
+Revoke a role from user:  	REVOKE 'role_name' FROM 'user_name'@'localhost';
+Drop a role: 		DROP ROLE ''role_name';
+
+Once a role is created, granted the required privileges and assigned to the user, it doesnot automatically effect unless we explicitly activate it.
+Activate a role:	SET ROLE 'role_name';
+
+Role Activation enables specific privileges.
+Users may have multiple roles but need to activate them unless a default role is set.
+Without activation , assigned roles doesnot grant any privileges to the session/user.
+
+Activate multiple role: 	SET ROLE 'role_name1','role_name2';
+SET DEFAULT ROLE: 	SET DEFAULT ROLE 'role_name' FOR 'user_name'@'localhost';
+SET ALL ROLES:  	SET ROLE ALL;
+DISABLE ALL ROLE:	SET ROLE NONE;
+ 
+
+13. INSERT Syntax:
+
+Syntax 1: Insert into tablename(col1,col2,..) values(val1, val2,..)
+
+Syntax 2: Insert into tablename values(val1,val2,..)
+
+Both the above syntaxes are correct. But in the syntax-2 the values which we give will assign to the columns acc to the order of columns in the table.
+So, if for example we have col1, col2 with datatype varchar2 but we pass the data as val2, val1 through syntax-2, MYSQL by default assigns val2 to col1 and val1 to col2 that means it assigns the values acc to the order of columns in the table. 
+
+So, if we want to assign the values to the columns in the order of columns in the table then we can use syntax 2
+But if we want to assign values randomly then it is good to use syntax 1
+
+14. UPDATE STATEMENT:
+
+UPDATE tablename set column1 = value1 where condition.
+	UPDATE TEST.Employees SET Emp_id = '3' , Name = 'HARISH' where name = 'RameshBabu';
+
+In the condition we must use the columns which have PK,FK or unique constraints.
+
+Else we get the error code:1175 as You are using safe update mode and you tried to update a table without a WHERE that uses a KEY column.  To disable safe mode, toggle the option in Preferences -> SQL Editor and reconnect.
+
+Meaning the column mentioned in the condition is not unique or PK or FK, it may have duplicates records.
+
+such case  we can use 	SET SQL_SAFE_UPDATES = 0; (but it is not preferable to use in company related works) before the update statement.
+
+
+DDL -DATA DEFINITION LANGUAGE
+
+.CREATE - CREATE TABLE table_name(..), CREATE DATABASE database_name;
+.ALTER  - ALTER TABLE table_name ADD column_name datatype;
+.DROP - DROP Table table_name;  --deletes structure of the table
+.TRUNCATE - TRUNCATE TABLE table_name; -- deletes all the records from the table but keeps the structure.
+
+DML - DATA MANIPULATION LANGUAGE
+
+.INSERT -INSERT INTO Table_name(col 1, col2,..)VALUES(val1, val2,.);  ---inserts data/ record into a table
+.UPDATE -UPDATE table_name SET col1= val1 WHERE condition; -- modifies the data
+.DELETE -DELETE FROM table_name WHERE condition; --deletes specific records based on the condition.
+
+DQL -DATA QUERY LANGUAGE
+
+SELECT -
+.SELECT * FROM table_name;
+.SELECT DISTINT column_name FROM table_name;
+.SELECT col1,col2,col3 FROM table_name WHERE condition;
+
+DCL -DATA CONTROL LANGUAGE
+
+.GRANT- GRANT ALL PRIVILEGES ON database_name.* TO 'user_name'@'localhost'; --GRANT access/privileges
+.REVOKE - REVOKE ALL PRIVILEGES ON database_name.* FROM 'user_name'@'localhost'; --Removes access/privileges
+
+TCL-TRANSACTION CONTROL LANGUAGE
+
+.START TRANSACTION;  -- Begins a transaction.
+.COMMIT;  --Save changes permanently.
+.ROLLBACK; -- Undo the changes. 
+
+INDEX: Index is a data structure that helps to speed up the data retrieval operations on a table. It acts like a book index, which allows MYSQL to find the rows faster instead of scanning the entire table.
+
+ADV: 
+Faster SELECT queries.
+Improves JOIN performance.
+Indexing ORDER BY and GROUP BY columns speeds up queries.
+
+TYPES:
+
+.PRIMARY KEY INDEX:
+ This creates automatically when a PRIMARY KEY is defined on a table.
+ It ensures  uniqueness and cannot contain null values.
+
+.UNIQUE INDEX:
+ Ensures all the indexed columns are unique.
+ Allows NULL values (except in strict mode)
+
+CREATE UNIQUE INDEX index_name ON table_name(col_name);
+
+.COMPOSITE INDEX:
+ Allows to have index on multiple columns.
+ It is useful for queries with multiple WHERE condition.
+
+CREATE INDEX index_name ON table_name(col1,col2);
+
+.FULL TEXT INDEX
+Used for text based searches.
+Works with CHAR, VARCHAR,TEXT
+
+CREATE FULLTEXT INDEX index_name ON table_name(description);
+
+
+
+
+SQL DB BACKUP USING COMMAND PROMPT:
+
+1.TO take backup of single schema/database:
+mysqldump -u your_username -p your_database_name > backup.sql
+
+example: mysqldump -u root -p TEST>mydb_test_dump.sql
+
+2.To take backup of all schemas:
+mysqldump -u your_username -p --all-databases > all_databases_backup.sql
+example:mysqldump -u jahnavi -p > myall_db_backup_dump.sql
+
+3.To take backup of structure of db/schema not data:
+mysqldump -u your_username -p --no-data your_database_name > structure_backup.sql
+example: mysqldump -u root -p --no-data TEST > structure_backup.sql
+
+4.too take backup of schema as compressed file:
+mysqldump -u your_username -p your_database_name > backup.sql.gz
+example:mysqldump -u root -p TEST > MYTESTbackup.sql.gz
+
+All these ackups ill store in our local system.
+Command to get the path:
+dir backup.sql /s
+
+To restore backup in specific path give command as follows while taking backup'
+mysqldump -u root -p my_database > D:\Backups\my_backup.sql
+ Then it will store in D:\Backups\my_backup.sql
+
+RESTORE DB Backups:
+1. To restore the backup of single db:
+mysql -u your_username -p your_database_name < backup.sql
+
+example:mysql -u root -p TEST < mydb_test_dump.sql
+
+2.To restore backup of all schemas:
+mysql -u your_username -p < all_databases_backup.sql
+
+Example:mysql -u jahnavi -p < myall_db_backup_dump.sql
+
+
+3.To restore backup of compressed file:
+
+
+TAKE BACKUP OF SCHEMAS THROUGH WORKBENCH:
+
+Open MySQL Workbench.
+Go to Server → Data Export.
+Select the database(s) you want to back up.
+Choose Dump Structure and Data.
+Select Export to Self-Contained File or Dump to Project Folder.
+Click Start Export.
+
+TO RESTORE THE BACKUP USING WORKBENCH:
+
+Open MySQL Workbench.
+Go to Server → Data Import.
+Select Import from Self-Contained File.
+Choose the .sql backup file.
+Click Start Import.
+
+
+GITHUB:
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

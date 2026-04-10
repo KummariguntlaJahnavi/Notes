@@ -1,0 +1,77 @@
+What is Django?
+Django is an open source and most popular python ramework that is used to develop a  fast, scalable and secure web applications.
+It is not a programming language. It is a framework written in python programming language.
+
+Framework: It is a collection of software modules and tools which we used for building the software applications.
+Frameworks can be reuses in the development of various applications  and it also helps developers to avoid repetitive  codes and erros.Helps to build complex software applications.
+
+
+Object Relational  Mapping
+
+DJANGO uses PBKDF2 algorithm with SHA 56 hashing technique
+
+
+1. To activate virtual env:
+source env1/scripts/activate
+
+2. to create project 
+django-admin startproject mysite .
+
+3. For running Development server
+python manage.py runserver
+
+4.For creating new App inside project
+python manage.py startapp <app_name>
+
+5.For creating super user
+python manage.py createsuperuser
+
+6.For changing the password
+python manage.py changepassword <your_user_name>
+
+7.For creating Tables
+python manage.py makemigrations
+
+
+
+Package: It is a folder that contains collection of modules. Modules are nothing but python files that defines functions, classes and variables
+
+_init_.py   It is a python interpreter, it is a python package.
+This is used to import modules from one package to another.
+
+wsgi.py  It is wsgi server used to declare our aplications on the Prod server like Apche.
+WSGI -  Web Server Gateway Interface
+
+asgi.py  It is similar to wsgi.py but will be with additional functionality
+asgi - Asynchronous Server Gateway Interface
+
+urls.py   Universal Resource Locator  , It contains all end points which require for our website
+provides address of the resources like Images, Web pages, Websites
+
+settings.py  used for adding all the configurations
+
+
+
+DJANGO follows MVT Software Design Pattern
+
+MVT-(Model View Template)
+Design Pattern is a way of defining the rules of developing software applications.
+
+
+MODEL is responsible for each and every database operations. If you wants to do anything related to DB, you must contact this model.
+
+TEMPLATE is a Uer Facing frontend Layout ---may be HTML or Bootstrap.
+
+VIEW acts as a bridge between Template and model. It is a function where we write logic.
+
+View cannot access directly to DB. Model can only interact to DB.
+
+
+Example:
+When a person wants to check his first name and last name in the profile. Then he will contact with django function. First response goes to urls.py folder, inside it will check for the 'path' functions that defines urls for each task. It will points to profile view. Then this  views sends request to Model to checkthe data in the DB. If the relevant data finds, then Model will sned the data to View and View will send it to Template , where user can see  the data in the Front end.
+
+
+
+
+
+

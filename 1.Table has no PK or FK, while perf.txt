@@ -1,0 +1,25 @@
+1.Table has no PK or FK, while performing update on the statement it is giving error - code:1175
+
+2.Test all privileges and role test cases	
+
+3.Database backup(export), restore(import)
+4.Transactions 
+5.Root user password change
+6.Git - create new repository (private) -push the txt
+7.Know about phpadmin vs workbench. 
+
+Questions:
+1.Can we create role, new users in any of the user?
+2.GIT - pull
+3.Laptop reset/ full cleaning
+4.oracle sql installation
+
+
+
+mysql -u jahnavi -p -h -P 3306
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin
+
+mysqld --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini" --init-file="D:\mysql-init.txt" 
+mysqld --init-file="D:\mysql-init.txt" --console
+
